@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านอาหารใกล้เคียง</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===== Font Separation ===== */
+.en{font-family:'Poppins',sans-serif}
+.th{font-family:'Kanit',sans-serif}
+
+/* ===== Body ===== */
+body{
+  background:#000;
+  color:#eee;
+  overflow-x:hidden;
+}
+
+/* ===== Liquid Blobs ===== */
+.blob{
+  position:fixed;
+  width:420px;
+  height:420px;
+  background:radial-gradient(circle at 30% 30%, #5ef2c6, transparent 60%);
+  filter:blur(120px);
+  opacity:.35;
+  animation:blobMove 18s infinite alternate ease-in-out;
+  z-index:-1;
+}
+.blob.b1{top:-120px;left:-120px}
+.blob.b2{bottom:-140px;right:-140px;animation-delay:5s}
+
+@keyframes blobMove{
+  to{transform:translate(140px,90px)}
+}
+
+/* ===== Top Bar ===== */
+.top-bar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:14px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.15);
+  z-index:1000;
+}
+
+.top-bar h1{
+  font-size:1.1rem;
+  font-weight:600;
+}
+
+.back-btn{
+  text-decoration:none;
+  color:#eee;
+  padding:8px 18px;
+  border-radius:30px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  transition:.4s;
+}
+
+.back-btn:hover{
+  background:rgba(255,255,255,.3);
+  box-shadow:0 0 20px rgba(94,242,198,.7);
+}
+
+/* ===== Spacing ===== */
+.spacer{height:90px}
+
+/* ===== Section Title ===== */
+.normal-title{
+  text-align:center;
+  font-size:1.9rem;
+  font-weight:500;
+  margin:20px 0 40px;
+  letter-spacing:.3px;
+}
+
+/* ===== Cards Section ===== */
+.section{padding:20px 40px 80px}
+
+.card-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+
+/* ===== Glass Card ===== */
+.card{
+  position:relative;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.55);
+  animation:floatUp .9s ease forwards, floating 6s ease-in-out infinite;
+  opacity:0;
+  transition:.6s;
+}
+
+.card:nth-child(odd){animation-delay:.2s}
+.card:nth-child(even){animation-delay:.4s}
+
+@keyframes floatUp{
+  from{transform:translateY(50px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+@keyframes floating{
+  50%{transform:translateY(-8px)}
+}
+
+/* Reflection */
+.card::before{
+  content:'';
+  position:absolute;
+  inset:-40%;
+  background:linear-gradient(120deg,
+    transparent 40%,
+    rgba(255,255,255,.4),
+    transparent 60%);
+  opacity:0;
+  transition:.7s;
+}
+
+.card:hover::before{
+  opacity:1;
+  transform:translateX(60%);
+}
+
+.card:hover{
+  transform:translateY(-14px) scale(1.03);
+  box-shadow:
+    0 35px 70px rgba(0,0,0,.8),
+    0 0 35px rgba(94,242,198,.35);
+}
+
+/* Image */
+.card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  transition:.6s;
+}
+
+.card:hover img{transform:scale(1.1)}
+
+/* Content */
+.card-content{padding:22px}
+
+.card-content h3{
+  font-size:1.2rem;
+  font-weight:600;
+}
+
+.type{
+  font-size:.9rem;
+  color:#9ef0c3;
+  margin-top:4px;
+}
+
+.detail{
+  font-size:.9rem;
+  margin-top:6px;
+  color:#ddd;
+}
+
+.phone{
+  margin-top:10px;
+  font-weight:600;
+}
+
+.rating{
+  margin-top:8px;
+  color:#ffd166;
+  font-weight:600;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:30px;
+  font-size:.85rem;
+  color:#aaa;
+  background:rgba(255,255,255,.04);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .section{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <h1 class="en">Nearby Restaurants</h1>
+  <a href="index.html" class="back-btn en">⬅ Home</a>
+</div>
+
+
+<div class="spacer"></div>
+
+<!-- Title -->
+<h2 class="normal-title th">ร้านอาหารใกล้เคียง</h2>
+
+<section class="section">
+  <div class="card-container">
+
+    <div class="card">
+      <img src="images/ginger.jpg">
+      <div class="card-content">
+        <h3 class="en">Ginger Farm Kitchen</h3>
+        <div class="type en">Thai • Fusion</div>
+        <div class="detail en">One Nimman</div>
+        <div class="phone en">📞 052-080-928</div>
+        <div class="rating en">⭐ 4.6</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/dash.jpg">
+      <div class="card-content">
+        <h3 class="en">Dash! Restaurant</h3>
+        <div class="type en">Thai • International</div>
+        <div class="detail en">Phra Pokklao Rd.</div>
+        <div class="phone en">📞 053-814-521</div>
+        <div class="rating en">⭐ 4.4</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/riverside.jpg">
+      <div class="card-content">
+        <h3 class="en">The Riverside</h3>
+        <div class="type en">Seafood • International</div>
+        <div class="detail en">Ping River</div>
+        <div class="phone en">📞 053-243-239</div>
+        <div class="rating en">⭐ 4.5</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/huen.jpg">
+      <div class="card-content">
+        <h3 class="th">เฮือนม่วนใจ๋</h3>
+        <div class="type th">อาหารเหนือ</div>
+        <div class="detail th">ช้างเผือก เชียงใหม่</div>
+        <div class="phone en">📞 098-261-8029</div>
+        <div class="rating en">⭐ 4.3</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/khaosoi.webp">
+      <div class="card-content">
+        <h3 class="en">Khao-Sō-i Nimman</h3>
+        <div class="type en">Khao Soi</div>
+        <div class="detail en">Nimman Soi 7</div>
+        <div class="phone en">📞 061-515-4529</div>
+        <div class="rating en">⭐ 4.5</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="en">
+  © 2026 Misto Restaurant Group
+</footer>
+
+</body>
+</html>
 
